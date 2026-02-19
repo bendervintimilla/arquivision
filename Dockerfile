@@ -12,10 +12,8 @@ RUN npm ci
 # Copy source code
 COPY . .
 
-# Build args for env vars needed at build time
-# Build args for env vars needed at build time
-# Hardcoded for reliable Cloud Run source deploy
-ENV GEMINI_API_KEY=***REMOVED_GEMINI_KEY***
+# SECURITY: GEMINI_API_KEY is NOT included here — it only lives on the backend.
+# Only public-safe VITE_ variables are baked into the frontend build.
 ENV VITE_SUPABASE_URL=https://your-project.supabase.co
 ENV VITE_SUPABASE_ANON_KEY=***REMOVED_SUPABASE_ANON_KEY***
 ENV VITE_BACKEND_URL=https://your-backend.a.run.app

@@ -6,7 +6,9 @@ set -e
 
 PROJECT_ID="YOUR_GCP_PROJECT_ID"
 REGION="europe-west1"
-GEMINI_API_KEY="***REMOVED_GEMINI_KEY***"
+
+# SECURITY: API key is NEVER hardcoded. Read from environment.
+GEMINI_API_KEY="${GEMINI_API_KEY:?ERROR: Set GEMINI_API_KEY env var before deploying}"
 SUPABASE_URL="https://your-project.supabase.co"
 SUPABASE_ANON_KEY="***REMOVED_SUPABASE_ANON_KEY***"
 
@@ -58,12 +60,13 @@ echo "🚀 Step 2/2: Deploying Frontend..."
 echo "   (This may take 3-7 minutes on first deploy)"
 cd "$SCRIPT_DIR"
 
+# SECURITY: Frontend does NOT receive the GEMINI_API_KEY.
+# Only public VITE_ variables are passed as build args.
 gcloud run deploy archivision-frontend \
   --source . \
   --project "$PROJECT_ID" \
   --region "$REGION" \
   --allow-unauthenticated \
-  --build-arg="GEMINI_API_KEY=$GEMINI_API_KEY" \
   --build-arg="VITE_SUPABASE_URL=$SUPABASE_URL" \
   --build-arg="VITE_SUPABASE_ANON_KEY=$SUPABASE_ANON_KEY" \
   --build-arg="VITE_BACKEND_URL=$BACKEND_URL" \
