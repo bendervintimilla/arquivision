@@ -16,7 +16,7 @@ COPY . .
 # Only public-safe VITE_ variables are baked into the frontend build.
 ENV VITE_SUPABASE_URL=https://your-project.supabase.co
 ENV VITE_SUPABASE_ANON_KEY=***REMOVED_SUPABASE_ANON_KEY***
-ENV VITE_BACKEND_URL=https://your-backend.a.run.app
+ENV VITE_BACKEND_URL=https://archivision-backend-164156113562.europe-west1.run.app
 
 # Build
 RUN npm run build

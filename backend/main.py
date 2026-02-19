@@ -21,8 +21,8 @@ app = Flask(__name__)
 # Set ALLOWED_ORIGINS env var as comma-separated list for custom domains.
 ALLOWED_ORIGINS = os.environ.get("ALLOWED_ORIGINS", "").split(",") if os.environ.get("ALLOWED_ORIGINS") else [
     "http://localhost:3000",
+    "http://localhost:3001",
     "http://localhost:5173",
-    "https://your-frontend.a.run.app",
     "https://your-frontend.a.run.app",
 ]
 CORS(app, origins=ALLOWED_ORIGINS)
