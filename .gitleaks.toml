@@ -1,6 +1,6 @@
-# Configuración de gitleaks (O1748). Extiende las reglas por defecto y añade
-# reglas propias para los tipos de secreto que se filtraron el 21-oct-2026.
-title = "gitleaks O1748"
+# Gitleaks configuration extending the default ruleset with Postgres URL and
+# Supabase secret rules.
+title = "gitleaks"
 
 [extend]
 useDefault = true

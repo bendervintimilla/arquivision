@@ -4,25 +4,24 @@
 # ===========================================
 set -e
 
-PROJECT_ID="YOUR_GCP_PROJECT_ID"
-REGION="europe-west1"
+PROJECT_ID="${PROJECT_ID:?ERROR: Set PROJECT_ID env var}"
+REGION="${REGION:-europe-west1}"
 
 # SECURITY: API keys are NEVER hardcoded.
-# GEMINI_API_KEY now lives in Secret Manager (secret: gemini-api-key) and is
+# GEMINI_API_KEY lives in Secret Manager (secret: gemini-api-key) and is
 # injected via --set-secrets below — no longer read from the shell environment.
 OPENAI_API_KEY="${OPENAI_API_KEY:?ERROR: Set OPENAI_API_KEY env var before deploying (Phase 1 swap to gpt-image-2)}"
 OPENAI_IMAGE_MODEL="${OPENAI_IMAGE_MODEL:-gpt-image-2}"
 OPENAI_IMAGE_TIMEOUT_S="${OPENAI_IMAGE_TIMEOUT_S:-180}"
 DAILY_USER_CAP_USD="${DAILY_USER_CAP_USD:-25.0}"
 
-SUPABASE_URL="${SUPABASE_URL:-https://your-project.supabase.co}"
-# O1748: la anon key (pública por diseño) ya no va escrita en el repo.
-SUPABASE_ANON_KEY="${SUPABASE_ANON_KEY:?ERROR: exporta SUPABASE_ANON_KEY (anon key de Supabase) antes de desplegar}"
+SUPABASE_URL="${SUPABASE_URL:?ERROR: Set SUPABASE_URL env var}"
+SUPABASE_ANON_KEY="${SUPABASE_ANON_KEY:?ERROR: Set SUPABASE_ANON_KEY env var before deploying}"
 
 # CORS allowlist for the backend. MUST include all production frontend URLs.
 # Phase 0 introduced strict CORS — if this is missing, the backend defaults to
 # localhost only and prod returns "fail to fetch".
-ALLOWED_ORIGINS="${ALLOWED_ORIGINS:-https://bednrixvision.ai,https://your-frontend.a.run.app,https://your-frontend.a.run.app}"
+ALLOWED_ORIGINS="${ALLOWED_ORIGINS:?ERROR: Set ALLOWED_ORIGINS env var}"
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 

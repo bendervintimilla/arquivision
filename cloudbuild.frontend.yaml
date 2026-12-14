@@ -1,5 +1,5 @@
-# Build del frontend con los VITE_* como build-args (O1748).
-# Lo invoca deploy.sh; los valores llegan por --substitutions, nunca desde el repo.
+# Frontend build receiving VITE_* variables as build-args.
+# Invoked by deploy.sh via --substitutions, never hardcoded in the repo.
 steps:
   - name: gcr.io/cloud-builders/docker
     args:

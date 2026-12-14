@@ -8,7 +8,7 @@ from unittest.mock import Mock, patch
 
 # Disable dotenv before import: tests must not load local credentials.
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-with patch('dotenv.load_dotenv'), patch.dict('os.environ', {}, clear=True):
+with patch('dotenv.load_dotenv'), patch.dict('os.environ', {'OWNER_USER_ID': 'owner-test-user'}, clear=True):
     spec = importlib.util.spec_from_file_location('video_app', Path(__file__).with_name('main.py'))
     main = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(main)

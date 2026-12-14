@@ -117,7 +117,7 @@ def check_user_budget(user_id: str) -> tuple:
     open (returns True) if Supabase is unreachable — the goal is to stop
     runaway spend, not to block the app on monitoring outages.
     """
-    if not user_id or user_id == OWNER_USER_ID:
+    if not user_id or (OWNER_USER_ID and user_id == OWNER_USER_ID):
         return True, 0.0
     try:
         import urllib.request as ureq
@@ -145,7 +145,7 @@ def check_user_budget(user_id: str) -> tuple:
 # Owner ID also referenced from /api/admin/usage — declared here so
 # check_user_budget can use it. The duplicate assignment near that route
 # is preserved below for backwards reading order.
-OWNER_USER_ID = "YOUR_OWNER_USER_ID"
+OWNER_USER_ID = os.environ.get("OWNER_USER_ID", "")
 
 # Quality-tier prompt suffixes — instruct the model to match output quality expectations
 QUALITY_PROMPT_SUFFIX = {
@@ -1202,7 +1202,7 @@ def generate_video():
     # that balance alone would still allow unlimited videos. Keep paid video
     # unavailable to ordinary accounts until durable, atomic reservations and
     # verified video pricing exist. Preserve the existing owner exemption.
-    if not user_id or user_id != OWNER_USER_ID:
+    if not user_id or not OWNER_USER_ID or user_id != OWNER_USER_ID:
         return jsonify({
             "error": "La generación de video está temporalmente deshabilitada mientras se habilita el control de gasto.",
         }), 503
@@ -1354,7 +1354,7 @@ def generate_video():
 @require_auth
 def admin_usage():
     """Admin-only: return aggregated usage & cost data from Supabase."""
-    if request.user_id != OWNER_USER_ID:
+    if not OWNER_USER_ID or request.user_id != OWNER_USER_ID:
         return jsonify({"error": "Forbidden"}), 403
 
     try:
@@ -1456,7 +1456,7 @@ def agent_endpoint():
             return jsonify({"error": "message or image is required"}), 400
 
         # Budget cap (owner exempt) — agent tools can generate paid images.
-        if getattr(request, "user_id", None) != OWNER_USER_ID:
+        if not OWNER_USER_ID or getattr(request, "user_id", None) != OWNER_USER_ID:
             ok, spent = check_user_budget(request.user_id)
             if not ok:
                 return jsonify({

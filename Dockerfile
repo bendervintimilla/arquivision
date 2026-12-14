@@ -12,11 +12,9 @@ RUN npm ci
 # Copy source code
 COPY . .
 
-ARG VITE_SUPABASE_URL=https://your-project.supabase.co
-# O1748: la anon key ya no vive en el repo. Llega como build-arg
-# (deploy.sh -> cloudbuild.frontend.yaml) y el build falla si no está.
+ARG VITE_SUPABASE_URL
 ARG VITE_SUPABASE_ANON_KEY
-ARG VITE_BACKEND_URL=https://your-backend.a.run.app
+ARG VITE_BACKEND_URL
 ARG VITE_REQUIRE_AUTH=true
 
 ENV VITE_SUPABASE_URL=$VITE_SUPABASE_URL

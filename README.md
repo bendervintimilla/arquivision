@@ -7,7 +7,7 @@ controlled in plain Spanish or English.
 
 > Final project — *Generative AI*, MCSBT, IE University.
 > Team: Vintimilla · Ortega · Seben.
-> **Live demo: https://bednrixvision.ai** · Repo: `github.com/bendervintimilla/bender-archivisionAI`
+> **Live demo: https://bednrixvision.ai** · Repo: `github.com/bendervintimilla/arquivision`
 
 ---
 
